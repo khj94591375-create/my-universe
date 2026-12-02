@@ -186,9 +186,11 @@ export default function SettingsScreen() {
 
       <Card title={copy.help.title} id="help" tone="plain">
         <p>
-          <a href={`mailto:${site.contactEmail}?subject=${encodeURIComponent(copy.help.mailSubject)}`}>{copy.help.mail}</a>
+          <a href={site.contactUrl} target="_blank" rel="noreferrer">
+            {copy.help.mail}
+          </a>
         </p>
-        <p className={s.sub}>{copy.help.mailHint(site.contactEmail)}</p>
+        <p className={s.sub}>{copy.help.mailHint}</p>
         {/* 한 줄짜리 묶음(도구·서버 연결)은 따로 상자를 만들지 않고 도움말 아래에 */}
         <p className={s.sub}>
           {/* 서버 연결 상태는 문제가 있을 때만 */}

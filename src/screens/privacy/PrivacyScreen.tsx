@@ -31,7 +31,9 @@ export default function PrivacyScreen() {
         </Card>
       ))}
       <p>
-        <a href={`mailto:${site.contactEmail}?subject=${encodeURIComponent(copy.help.mailSubject)}`}>{copy.privacy.contact(site.contactEmail)}</a>
+        <a href={site.contactUrl} target="_blank" rel="noreferrer">
+          {copy.privacy.contact}
+        </a>
       </p>
       <p>
         {window.history.length > 1 ? (

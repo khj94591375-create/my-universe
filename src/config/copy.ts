@@ -991,17 +991,16 @@ export const copy = {
       },
       {
         title: '6. 문의',
-        items: ['개인정보 관련 문의는 아래 메일로 보내 주세요. 확인 후 답변드립니다.'],
+        items: ['개인정보 관련 문의는 아래 문의 게시판에 남겨 주세요. 원고 내용이나 개인정보는 적지 말아 주세요. 확인 후 답변드립니다.'],
       },
     ],
-    contact: (email: string) => `문의 메일: ${email}`,
+    contact: '문의하기(GitHub 문의 게시판)',
     back: '이전 화면으로',
   },
   help: {
     title: '도움말 · 문의',
-    mail: '문의 메일 보내기',
-    mailHint: (email: string) => `${email}로 메일 앱이 열려요.`,
-    mailSubject: '[My Universe] 문의',
+    mail: '문의하기',
+    mailHint: 'GitHub 문의 게시판이 새 창으로 열려요. 원고 내용이나 개인정보는 적지 말아 주세요.',
   },
   labels: {
     kind: { character: '캐릭터', setting: '설정', foreshadow: '복선' },
