@@ -61,7 +61,7 @@ BUILD_SPEC 5장(데이터 모델), 6.1·6.2절(시작·작품 목록), 13장 M1�
 2. **로그인 후 돌아올 주소 등록**: Supabase → **Authentication** → **URL Configuration**
    - **Site URL**: `https://khj94591375-create.github.io/my-universe/`
    - **Redirect URLs**에 추가: `https://khj94591375-create.github.io/my-universe/`, `http://localhost:5173/my-universe/`
-3. **구글 테스트 사용자**: Google Cloud Console → **Google 인증 플랫폼**(또는 OAuth 동의 화면) → **대상**(Audience) → 테스트 사용자에 본인·교수님·테스터 이메일 추가. (앱이 "테스트" 상태면 여기 등록된 사람만 로그인 가능)
+3. **구글 로그인 공개**: Google Cloud Console → **Google 인증 플랫폼** → **대상**에서 2026-12-02 **앱 게시**(프로덕션) 완료. 이제 아무 구글 계정이나 로그인 가능(브랜딩: 홈페이지·개인정보처리방침·승인된 도메인 입력, 로고는 비움)
 
 ### 3.3 완료 기준 (BUILD_SPEC 13장 M1)
 - 로그인 없이 예시 작품을 읽을 수 있고, 쓰기 버튼은 막혀 있다
