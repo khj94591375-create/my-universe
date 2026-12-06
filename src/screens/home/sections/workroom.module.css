@@ -380,3 +380,7 @@
     text-decoration: underline;
   }
 }
+
+.slumpRow {
+  padding-top: var(--sp-3);
+}

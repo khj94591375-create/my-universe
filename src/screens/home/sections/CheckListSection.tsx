@@ -45,6 +45,12 @@ export function CheckListSection({ workId }: { workId: string }) {
             ))}
           </ul>
         )}
+        {/* 막혔을 때 바로 누르는 버튼(중간 기획의 성공 기준: 누른 뒤 3번 이내 클릭으로 가이드·설계). 접힌 패널 안에 두면 작업실에서 한 번 더 눌러야 했다 */}
+        {data.episodes.length > 0 && (
+          <div className={s.slumpRow}>
+            <SlumpButton workId={workId} size="md" />
+          </div>
+        )}
       </section>
 
       <section aria-labelledby="review-title">
@@ -79,7 +85,6 @@ export function CheckListSection({ workId }: { workId: string }) {
         {plan && (
           <div id="plan-panel" className={s.plan}>
             <TodaySuggestionSection workId={workId} />
-            {data.episodes.length > 0 && <SlumpButton workId={workId} size="md" />}
             <StuckSceneSection workId={workId} />
           </div>
         )}

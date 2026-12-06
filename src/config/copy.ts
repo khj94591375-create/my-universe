@@ -177,7 +177,7 @@ export const copy = {
     checkConflicts: (n: number) => `설정 충돌 ${n}개`,
     checkConflictsSub: '설정집에서 두 문장을 비교해요',
     plan: '이어서 구상하기',
-    planSub: '한 줄 제안 · 막힌 장면 풀기 · 하나 골라 주기',
+    planSub: '한 줄 제안 · 막힌 장면 풀기',
     planClose: '구상 패널 닫기',
     emptyRoomTitle: '첫 원고를 불러와 이야기를 모아 보세요.',
     emptyRoomBody: 'DOCX·PDF·TXT를 지원해요(HWP는 PDF로 저장해서 올려 주세요). 파일당 10MB, 한 번에 50개까지.',

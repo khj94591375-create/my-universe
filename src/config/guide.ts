@@ -67,7 +67,7 @@ export const tourSteps: TourStep[] = [
 
 /** 도움말 문구를 바꾸면 그 화면의 숫자를 올린다 → 예전에 닫은 사람에게도 한 번 더 보인다("모두 끄기"는 그대로) */
 export const tipVersion: Partial<Record<TipId, number>> = {
-  home: 3,
+  home: 4,
   upload: 2,
   bible: 3,
   episodes: 2,
@@ -83,7 +83,7 @@ export const tipArt: Partial<Record<TipId, FeatureArt>> = {
 };
 
 export const screenTips: Record<TipId, string> = {
-  home: '"나의 우주"의 별을 누르면 지도로 가요. 막히면 오른쪽 "이어서 구상하기"를 펼쳐 "잊힌 항목 하나 골라 주기"나 "막힌 장면 풀기"(대안 3개)를 써 보세요.',
+  home: '"나의 우주"의 별을 누르면 지도로 가요. 막히면 오른쪽 "잊힌 항목 하나 골라 주기"를 누르거나, "이어서 구상하기"를 펼쳐 "막힌 장면 풀기"(대안 3개)를 써 보세요.',
   upload: '올리면 설정집의 이름·별칭을 찾고, AI가 새 인물·설정·복선까지 정리해요. 이미 올린 회차는 회차 기록의 "AI로 정리하기"로 정리할 수 있어요.',
   review: '찾은 결과는 이미 반영됐어요. 틀린 줄만 지우거나 고치면 돼요. "AI 추정"은 맞는지 확인해 주세요.',
   forgot: '오래 잊힌 순서로 보여 줘요. 항목을 고르면 이어 쓸 방향과 원고 속 근거 문장이 나와요.',
