@@ -187,6 +187,16 @@ export async function setIssueStatus(id: string, status: 'open' | 'ignored' | 'f
 }
 
 /** 여러 항목을 한 번에 지운다(등장·별칭·연결선은 데이터베이스가 함께 지움). */
+/** 고른 AI 추정 항목만 확정(정리 결과 검토의 "이 회차 AI 추정 모두 맞아요"). 그 항목의 AI 별칭도 확정 */
+export async function confirmItems(ids: string[]) {
+  if (ids.length === 0) return;
+  const c = db();
+  const r1 = await c.from('items').update({ confirmed: true }).in('id', ids);
+  if (r1.error) throw r1.error;
+  const r2 = await c.from('item_aliases').update({ source: 'manual' }).in('item_id', ids).eq('source', 'ai');
+  if (r2.error) throw r2.error;
+}
+
 export async function deleteItems(ids: string[]) {
   if (ids.length === 0) return;
   const { error } = await db().from('items').delete().in('id', ids);

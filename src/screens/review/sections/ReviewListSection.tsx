@@ -10,7 +10,7 @@ import { Tag } from '../../../components/Tag';
 import { copy } from '../../../config/copy';
 import { art } from '../../../config/art';
 import { deleteAppearance, fetchChunkSeqs } from '../../../data/episodes';
-import { acceptResolution, updateItem } from '../../../data/items';
+import { acceptResolution, confirmItems, deleteItem, updateItem } from '../../../data/items';
 import { StatusTag } from '../../../components/Badges';
 import { recomputeCoOccur } from '../../../features/analysis/runRules';
 import { save } from '../../../features/works/save';
@@ -27,6 +27,8 @@ export function ReviewListSection({ workId, nos }: { workId: string; nos: number
   const canWrite = useCanWrite(work);
   const [seqs, setSeqs] = useState<Map<string, number>>(new Map());
   const [removing, setRemoving] = useState<string | null>(null);
+  // 회차가 많으면(3개 이상) 첫 회차만 펼친다. 누른 회차는 기억
+  const [openEps, setOpenEps] = useState<Set<string> | null>(null);
   const run = useAnalyzeRun(workId);
 
   const episodes = data ? data.episodes.filter((e) => nos.length === 0 || nos.includes(e.no)) : [];
@@ -69,9 +71,46 @@ export function ReviewListSection({ workId, nos }: { workId: string; nos: number
           const ids = [...set].sort();
           for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) pairs.set(`${ids[i]}|${ids[j]}`, (pairs.get(`${ids[i]}|${ids[j]}`) ?? 0) + 1);
         }
+        const foundIds = [...new Set(apps.map((a) => a.item_id))];
+        const aiIds = foundIds.filter((id) => {
+          const it = data.itemById.get(id);
+          return it != null && isUnconfirmedAi(it);
+        });
+        const many = episodes.length > 2;
+        const isOpen = !many || (openEps ?? new Set([episodes[0].id])).has(ep.id);
+        const toggle = () =>
+          setOpenEps((old) => {
+            const next = new Set(old ?? [episodes[0].id]);
+            if (next.has(ep.id)) next.delete(ep.id);
+            else next.add(ep.id);
+            return next;
+          });
+        // 회차 머리줄: 개수 요약 + 이 회차 AI 추정 한 번에 확정 + 접기·펼치기(여러 회차를 한꺼번에 올렸을 때 하나씩 누르지 않게)
+        const head = (
+          <div className={s.epHead}>
+            <span className={s.muted}>{copy.review.epSummary(foundIds.length, aiIds.length)}</span>
+            {canWrite && aiIds.length > 0 && (
+              <Button size="sm" onClick={() => save(workId, () => confirmItems(aiIds), copy.review.confirmedEp(ep.no, aiIds.length))}>
+                {copy.review.confirmEp(aiIds.length)}
+              </Button>
+            )}
+            {many && (
+              <Button size="sm" variant="ghost" aria-expanded={isOpen} onClick={toggle}>
+                {isOpen ? copy.review.collapse : copy.review.expand}
+              </Button>
+            )}
+          </div>
+        );
+        if (!isOpen) {
+          return (
+            <Card key={ep.id} tone="plain" title={copy.review.epHead(ep.no, ep.title ?? `${ep.no}화`)}>
+              {head}
+            </Card>
+          );
+        }
         return (
           <Card key={ep.id} tone="plain" title={copy.review.epHead(ep.no, ep.title ?? `${ep.no}화`)}>
-            <p className={s.muted}>{copy.review.found(new Set(apps.map((a) => a.item_id)).size)}</p>
+            {head}
             {/* 맞춤법 검사는 선택(설명은 화면 위 한 줄에만) */}
             <p className={s.muted}>
               <Link to={`/w/${workId}/episodes?open=${ep.no}&check=1`} className={s.link}>
@@ -111,7 +150,7 @@ export function ReviewListSection({ workId, nos }: { workId: string; nos: number
                               {copy.review.fix}
                             </Link>
                             <Button variant="ghost" size="sm" onClick={() => setRemoving(key)}>
-                              {copy.review.remove}
+                              {isAi ? copy.review.removeAi : copy.review.removeEp}
                             </Button>
                           </span>
                         )}
@@ -119,7 +158,8 @@ export function ReviewListSection({ workId, nos }: { workId: string; nos: number
                       <EvidenceWithContext workId={workId} text={first.evidence} ep={ep.no} hideEp />
                       {removing === key && (
                         <ConfirmBar
-                          message={copy.review.removeConfirm(item.name, ep.no)}
+                          // 확인 전 AI 추정은 "틀렸어요" = 설정집에서도 지움(숫자·설정집에 남지 않게). 규칙·확정 항목은 이 회차 기록만
+                          message={isAi ? copy.review.removeAiConfirm(item.name) : copy.review.removeConfirm(item.name, ep.no)}
                           confirmLabel={copy.review.remove}
                           cancelLabel={copy.review.cancel}
                           onCancel={() => setRemoving(null)}
@@ -127,10 +167,11 @@ export function ReviewListSection({ workId, nos }: { workId: string; nos: number
                             await save(
                               workId,
                               async () => {
-                                for (const a of mine) await deleteAppearance(a.id);
+                                if (isAi) await deleteItem(item.id);
+                                else for (const a of mine) await deleteAppearance(a.id);
                                 await recomputeCoOccur(workId);
                               },
-                              copy.review.removed,
+                              isAi ? copy.review.removedAi(item.name) : copy.review.removed,
                             );
                             setRemoving(null);
                           }}

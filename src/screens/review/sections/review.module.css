@@ -62,3 +62,13 @@
   font-weight: 700;
   font-size: var(--fs-sm);
 }
+/* 회차 머리줄: 개수 요약 · 이 회차 한 번에 확정 · 접기 */
+.epHead {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+}
+.epHead > span {
+  margin-right: auto;
+}
